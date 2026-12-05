@@ -1,0 +1,43 @@
+name: Bounty Board - GitHub Stats
+
+on:
+  schedule:
+    - cron: "43 */12 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/generate_bounty.py", ".github/workflows/bounty-board.yml"]
+
+permissions: {}
+
+concurrency:
+  group: bounty-board
+  cancel-in-progress: true
+
+jobs:
+  bounty:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write             # commit the regenerated SVG
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate bounty board from the GitHub API
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}   # read-only API calls for public data
+          GH_USER: ${{ github.repository_owner }}
+        run: python3 scripts/generate_bounty.py
+        # On API failure the script warns and keeps the previous SVG (graceful fallback).
+
+      - name: Commit if changed
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/generated/bounty-board.svg
+          if git diff --cached --quiet; then
+            echo "Bounty board unchanged"; exit 0
+          fi
+          git commit -m "chore(bounty-board): sync GitHub stats"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push

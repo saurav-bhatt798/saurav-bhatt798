@@ -1,0 +1,35 @@
+{
+  "project": "THE GRAND LINE - A Developer's Voyage",
+  "generatedBy": "scripts/build_assets.py",
+  "license": "Original artwork created for this project; editable by the profile owner.",
+  "originalAssets": {
+    "description": "Every SVG in assets/ (except assets/external/) is original, procedurally drawn by scripts/build_assets.py. No images, GIFs, video, fonts or artwork were downloaded from anime sources or third-party sites.",
+    "count": "see assets/**/*.svg"
+  },
+  "externalAssets": [],
+  "externalAssetTemplate": {
+    "file": "assets/external/example.gif",
+    "title": "",
+    "source_url": "",
+    "author_or_rights_holder": "",
+    "license_or_permission": "",
+    "date_retrieved": "",
+    "used_in": "README.md#section-id",
+    "notes": "Only add assets you own or have explicit permission/licence to use."
+  },
+  "runtimeServices": [
+    {
+      "name": "GitHub REST/GraphQL API",
+      "used_by": "scripts/generate_bounty.py",
+      "purpose": "Real follower, repo, star, contribution and activity data",
+      "fallback": "last committed bounty-board.svg is kept"
+    },
+    {
+      "name": "Platane/snk (GitHub Action)",
+      "used_by": ".github/workflows/snake.yml",
+      "purpose": "Contribution snake SVG",
+      "fallback": "placeholder SVG shipped in assets/generated/"
+    }
+  ],
+  "trademarkNotice": "One Piece and its characters are the property of Eiichiro Oda / Shueisha / Toei Animation. This is a non-commercial fan tribute using original, symbolic fan-art-inspired compositions."
+}
